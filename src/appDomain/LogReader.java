@@ -1,0 +1,33 @@
+package appDomain;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.IOException;
+
+public class LogReader {
+    public static void readLog(String path) throws IOException {
+        File file = new File(path);
+        String fileName = file.getName();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            int lineNumber = 0;
+
+            while ((line = reader.readLine()) != null) {
+                lineNumber++;
+
+                if (line.isBlank()) {
+                    continue;
+                }
+
+                String[] words = line.trim().split(" ");
+                String code = words[0];
+
+                ErrorOccurrence error = new ErrorOccurrence(fileName, lineNumber);
+
+                System.out.println(code + " " + error.getFileName() + " " + error.getLineNumber());
+            }
+        }
+    }
+}
