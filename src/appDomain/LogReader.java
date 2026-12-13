@@ -10,7 +10,8 @@ public class LogReader {
         File file = new File(path);
         String fileName = file.getName();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(file));
             String line;
             int lineNumber = 0;
 
@@ -28,6 +29,11 @@ public class LogReader {
 
                 System.out.println(code + " " + error.getFileName() + " " + error.getLineNumber());
             }
+
+            reader.close();
+        }
+        catch(IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
         }
     }
 }
