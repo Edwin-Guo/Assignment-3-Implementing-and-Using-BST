@@ -30,10 +30,15 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
+	private BSTreeNode root;
+	private int size;
 
 	@Override
 	public BSTreeNode getRoot() throws NullPointerException {
-		// TODO Auto-generated method stub
+		if (root == null)
+		{
+			throw new NullPointerException();
+		}
 		return null;
 	}
 
@@ -51,14 +56,20 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public boolean isEmpty() {
-		// TODO Auto-generated method stub
+		if (size == 0)
+		{
+			return true;
+		}
+		else
+		{
 		return false;
+		}
 	}
 
 	@Override
 	public void clear() {
-		// TODO Auto-generated method stub
-		
+		root = null;
+		size = 0;
 	}
 
 	@Override
