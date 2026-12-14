@@ -81,26 +81,97 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public BSTreeNode findMin() {
-		// TODO Auto-generated method stub
+		if (root == null)
+		{
 		return null;
+		}
+		
+		BSTreeNode curr = root;
+		
+		while (curr.getLeft() != null)
+		{
+			curr = curr.getLeft();
+		}
+		return curr;
 	}
 
 	@Override
 	public BSTreeNode findMax() {
-		// TODO Auto-generated method stub
+		if (root == null)
+		{
 		return null;
+		}
+		
+		BSTreeNode curr = root;
+		
+		while (curr.getRight() != null)
+		{
+			curr = curr.getRight();
+		}
+		return curr;
 	}
 
 	@Override
 	public BSTreeNode removeMin() {
-		// TODO Auto-generated method stub
+		if (root == null)
+		{
 		return null;
+		}
+		
+		BSTreeNode curr = root;
+		BSTreeNode parent = null;
+		
+		while (curr.getLeft() != null)
+		{ 
+			parent = curr;
+			curr = curr.getLeft();
+		}
+		
+		if (parent == null)
+		{
+			root = curr.getRight();
+		}
+		else
+		{
+			parent.setLeft(curr.getRight());
+		}
+		
+		size--;
+		curr.setRight(null);
+		
+		return curr;
 	}
 
 	@Override
 	public BSTreeNode removeMax() {
-		// TODO Auto-generated method stub
+		if (root == null)
+		{
 		return null;
+		}
+		
+		BSTreeNode curr = root;
+		BSTreeNode parent = null;
+		
+		while (curr.getRight() != null)
+		{
+			parent = curr;
+			curr = curr.getRight();
+		}
+		
+		if (parent == null)
+		{
+			root = curr.getLeft();
+		}
+		else 
+		{
+			parent.setRight(curr.getLeft());
+		}
+		
+		size --;
+		curr.setLeft(null);
+		
+		return curr;
+		
 	}
 
 	@Override
