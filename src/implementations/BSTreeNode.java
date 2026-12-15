@@ -1,70 +1,103 @@
+
 package implementations;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import appDomain.ErrorOccurrence;
 
 /**
- * A single node in a Binary Search Tree (BST), used as the building block
- * for BST implementations in CPRG 304 at SAIT.
- * <p>
- * Each node stores a {@link String} element and maintains references to its
- * left and right child nodes. The left child holds a value that is
- * lexicographically less than this node's element, and the right child holds
- * a value that is lexicographically greater, consistent with BST ordering
- * via {@link String#compareTo(String)}.
- * </p>
- *
- * <p><strong>Design Note – String-Specific Implementation:</strong><br>
- * This class is intentionally designed to store {@link String} elements only.
- * A fully reusable, type-safe design would use Java generics (e.g.,
- * {@code BSTreeNode<E extends Comparable<? super E>>}), allowing any
- * {@link Comparable} type to be stored in the node. Generic programming is
- * outside the scope of CPRG 304 and has therefore been omitted. All element
- * fields, parameters, and return types are fixed as {@link String} throughout
- * this class and its usages.
- * </p>
+ * Represents a node in a Binary Search Tree.
+ * Stores an error code, child nodes and error occurrences.
  */
 public class BSTreeNode implements Serializable
 {
-	private static final long serialVersionUID = 1L;
-	
-	private String element;
-	private BSTreeNode left, right;
-	
-	public BSTreeNode (String element)
-	{
-		this.element = element;
-		this.left = null;
-		this.right = null;
-	}
-	
-	public String getElement()
-	{
-		return element;
-	}
-	
-	public void setElement (String element)
-	{
-		this.element = element;
-	}
-	
-	public BSTreeNode getLeft()
-	{
-		return left;
-	}
-	
-	public void setLeft (BSTreeNode left)
-	{
-		this.left = left;
-	}
-	
-	public BSTreeNode getRight()
-	{ 
-		return right;
-	}
-	
-	public void setRight (BSTreeNode right)
-	{
-		this.right = right;
-	}
-   
+    private static final long serialVersionUID = 1L;
+
+    private String element;
+    private BSTreeNode left, right;
+    private ArrayList<ErrorOccurrence> occurrences;
+
+    /**
+     * Creates a new BST node.
+     * @param element the element stored in the node
+     */
+    public BSTreeNode(String element)
+    {
+        this.element = element;
+        this.left = null;
+        this.right = null;
+        this.occurrences = new ArrayList<>();
+    }
+
+    /**
+     * Returns the element stored in the node.
+     * @return the element
+     */
+    public String getElement()
+    {
+        return element;
+    }
+
+    /**
+     * Updates the element stored in the node.
+     * @param element the new element
+     */
+    public void setElement(String element)
+    {
+        this.element = element;
+    }
+
+    /**
+     * Returns the left child.
+     * @return the left child node
+     */
+    public BSTreeNode getLeft()
+    {
+        return left;
+    }
+
+    /**
+     * Sets the left child.
+     * @param left the left child node
+     */
+    public void setLeft(BSTreeNode left)
+    {
+        this.left = left;
+    }
+
+    /**
+     * Returns the right child.
+     * @return the right child node
+     */
+    public BSTreeNode getRight()
+    {
+        return right;
+    }
+
+    /**
+     * Sets the right child.
+     * @param right the right child node
+     */
+    public void setRight(BSTreeNode right)
+    {
+        this.right = right;
+    }
+
+    /**
+     * Adds an error occurrence to the node.
+     * @param occurrence the error occurrence
+     */
+    public void addOccurrence(ErrorOccurrence occurrence)
+    {
+        occurrences.add(occurrence);
+    }
+
+    /**
+     * Returns all occurrences of the error.
+     * @return list of error occurrences
+     */
+    public ArrayList<ErrorOccurrence> getOccurrences()
+    {
+        return occurrences;
+    }
 }
