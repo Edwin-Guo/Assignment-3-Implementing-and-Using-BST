@@ -30,11 +30,12 @@ public class LogReader {
                 
                 ErrorOccurrence error = new ErrorOccurrence(fileName, lineNumber);
 //                System.out.println(code + " " + error.getFileName() + " " + error.getLineNumber());
+                // Adds the code to the tree if it isn't already there
                 tree.add(code);
+                // Finds the node for this code
                 BSTreeNode node = tree.search(code);
+                // Adds the file name and line number associated with that code
                 node.addOccurrence(error);
-                
-                
             }
 
             reader.close();
