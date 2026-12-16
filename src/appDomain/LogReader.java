@@ -62,6 +62,9 @@ public class LogReader {
         catch(IOException e) {
             // displays an error messsage if the file cannot be read
             System.out.println("Error reading file: " + e.getMessage());
+
+            // passes the exception
+            throw e;
         }
     }
 }
